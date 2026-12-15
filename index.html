@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>STOCKSENSE AI</title>
+    <meta
+      name="description"
+      content="AI-powered stock market prediction, trend analysis, risk alert system and market insights demo."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <nav class="nav container" aria-label="Main navigation">
+        <a href="#home" class="brand" aria-label="StockSense AI home">STOCKSENSE AI</a>
+        <div class="nav-links">
+          <a href="#home">Home</a>
+          <a href="#features">Features</a>
+          <a href="#about">About</a>
+          <button class="nav-login-btn" id="navLoginBtn" type="button">Login</button>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section id="home" class="hero">
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <div class="eyebrow">STOCKSENSE AI</div>
+            <h1>AI-Powered Stock Market Prediction, Trend Analysis &amp; Investment Risk Alert System</h1>
+            <p class="subtitle">"Predict. Analyze. Protect. Make Smarter Market Decisions."</p>
+            <p class="description">
+              Analyze stock trends, explore possible future prices, understand investment risks and receive smart market alerts.
+            </p>
+
+            <div class="hero-actions">
+              <button id="getStartedBtn" class="primary-btn" type="button">Get Started</button>
+              <a href="#features" class="secondary-btn">Explore Features</a>
+              <button id="heroLoginBtn" class="secondary-btn-inverse" type="button">Login</button>
+            </div>
+          </div>
+
+          <div class="hero-panel" aria-label="AI stock summary illustration">
+            <div class="panel-glow"></div>
+            <div class="mini-card card-top">
+              <span>AI Signal</span>
+              <strong>BUY</strong>
+            </div>
+            <div class="mini-chart-box">
+              <div class="bars">
+                <span style="height: 36%"></span>
+                <span style="height: 52%"></span>
+                <span style="height: 61%"></span>
+                <span style="height: 76%"></span>
+                <span style="height: 92%"></span>
+                <span style="height: 78%"></span>
+                <span style="height: 100%"></span>
+              </div>
+            </div>
+            <div class="mini-card card-bottom">
+              <div>
+                <span>Risk</span>
+                <strong>Low</strong>
+              </div>
+              <div>
+                <span>Forecast</span>
+                <strong>+4.8%</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="markets container">
+        <div class="section-heading">
+          <p class="section-kicker">Live Market Preview</p>
+          <h2>Market Pulse</h2>
+        </div>
+        <div id="marketCards" class="stock-grid" aria-live="polite"></div>
+      </section>
+
+      <section id="features" class="features container">
+        <div class="section-heading centered">
+          <p class="section-kicker">Key Features</p>
+          <h2>Smart Intelligence for Modern Investors</h2>
+        </div>
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon">📈</div>
+            <h3>Stock Price Prediction</h3>
+            <p>Estimate future price movement using AI-inspired forecasting approaches.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Trend Analysis</h3>
+            <p>Spot bullish, bearish, and stable momentum patterns in market behavior.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">⚠️</div>
+            <h3>Investment Risk Alert</h3>
+            <p>Highlight risk levels and define safe decision thresholds for investors.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">📰</div>
+            <h3>News Sentiment Analysis</h3>
+            <p>Interpret headline sentiment to understand how market mood impacts stocks.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">🔔</div>
+            <h3>Smart Price Alert</h3>
+            <p>Notify users when a stock crosses their desired price threshold.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">🚨</div>
+            <h3>Alert Buzzer System</h3>
+            <p>Create audio and visual warnings for critical stock events in real time.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">⭐</div>
+            <h3>Stock Watchlist</h3>
+            <p>Track favorite symbols and manage a custom watchlist in one place.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">🔁</div>
+            <h3>Stock Comparison</h3>
+            <p>Evaluate two stocks side by side using price and trend signals.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">✅</div>
+            <h3>Buy / Hold / Sell Signal</h3>
+            <p>Generate decision guidance based on current market conditions and confidence.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">📉</div>
+            <h3>Interactive Graphs</h3>
+            <p>View historical movement and future projection with responsive chart visuals.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">🧠</div>
+            <h3>Market Anomaly Detection</h3>
+            <p>Flag unusual price behavior such as volatility spikes and sudden directional moves.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="authSection" class="auth-section container">
+        <div class="auth-box">
+          <div class="auth-tabs" role="tablist" aria-label="Authentication tabs">
+            <button class="auth-tab active" type="button" data-auth-target="login">Login</button>
+            <button class="auth-tab" type="button" data-auth-target="register">Register</button>
+          </div>
+
+          <form id="loginForm" class="auth-form active" novalidate>
+            <h3>Login</h3>
+
+            <label>
+              <span>Email</span>
+              <input id="loginEmail" type="email" placeholder="you@example.com" required />
+            </label>
+
+            <label>
+              <span>Password</span>
+              <div class="password-wrap">
+                <input id="loginPassword" type="password" placeholder="Enter your password" required />
+                <button type="button" class="toggle-password" data-password-target="loginPassword">Show</button>
+              </div>
+            </label>
+
+            <button class="primary-btn full-width" type="submit">Login</button>
+            <p id="loginMessage" class="auth-message" aria-live="polite"></p>
+          </form>
+
+          <form id="registerForm" class="auth-form" novalidate>
+            <h3>Register</h3>
+
+            <label>
+              <span>Full Name</span>
+              <input id="registerName" type="text" placeholder="Your full name" required />
+            </label>
+
+            <label>
+              <span>Email</span>
+              <input id="registerEmail" type="email" placeholder="you@example.com" required />
+            </label>
+
+            <label>
+              <span>Password</span>
+              <input id="registerPassword" type="password" placeholder="Create a password" required />
+            </label>
+
+            <label>
+              <span>Confirm Password</span>
+              <input id="confirmPassword" type="password" placeholder="Re-enter your password" required />
+            </label>
+
+            <button class="primary-btn full-width" type="submit">Create Account</button>
+            <p id="registerMessage" class="auth-message" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+
+      <section id="dashboardSection" class="dashboard-section hidden" aria-live="polite">
+        <div class="container">
+          <div class="dashboard-header">
+            <div>
+              <p class="dashboard-kicker">Welcome back</p>
+              <h2 id="welcomeUser">Investor</h2>
+            </div>
+            <button id="logoutBtn" class="danger-btn" type="button">Logout</button>
+          </div>
+
+          <div class="dashboard-topbar">
+            <label>
+              <span>Stock</span>
+              <select id="stockSelect"></select>
+            </label>
+            <button id="analyzeBtn" class="primary-btn" type="button">ANALYZE STOCK</button>
+          </div>
+
+          <div class="analysis-grid">
+            <article class="info-card">
+              <h3>STOCK PRICE</h3>
+              <div class="metric-row"><span>Current Price</span><strong id="currentPriceValue">-</strong></div>
+              <div class="metric-row"><span>Predicted Price</span><strong id="predictedPriceValue">-</strong></div>
+              <div class="metric-row"><span>Percentage Change</span><strong id="percentageChangeValue">-</strong></div>
+            </article>
+
+            <article class="info-card">
+              <h3>TREND ANALYSIS</h3>
+              <div class="metric-row"><span>Uptrend</span><strong id="uptrendValue">-</strong></div>
+              <div class="metric-row"><span>Downtrend</span><strong id="downtrendValue">-</strong></div>
+              <div class="metric-row"><span>Stable</span><strong id="stableValue">-</strong></div>
+            </article>
+
+            <article class="info-card">
+              <h3>RISK ANALYSIS</h3>
+              <div class="metric-row"><span>Low Risk</span><strong id="lowRiskValue">-</strong></div>
+              <div class="metric-row"><span>Medium Risk</span><strong id="mediumRiskValue">-</strong></div>
+              <div class="metric-row"><span>High Risk</span><strong id="highRiskValue">-</strong></div>
+              <div class="metric-row"><span>Risk Score</span><strong id="riskScoreValue">-</strong></div>
+            </article>
+
+            <article class="info-card">
+              <h3>NEWS SENTIMENT</h3>
+              <div class="metric-row"><span>Positive</span><strong id="positiveValue">-</strong></div>
+              <div class="metric-row"><span>Neutral</span><strong id="neutralValue">-</strong></div>
+              <div class="metric-row"><span>Negative</span><strong id="negativeValue">-</strong></div>
+            </article>
+
+            <article class="info-card signal-card">
+              <h3>BUY / HOLD / SELL SIGNAL</h3>
+              <div class="signal-box"><span>Signal</span><strong id="signalValue">-</strong></div>
+              <div class="signal-box"><span>Confidence</span><strong id="confidenceValue">-</strong></div>
+            </article>
+          </div>
+
+          <p class="disclaimer">For educational purposes only. Not financial advice.</p>
+
+          <div class="dashboard-panels">
+            <div class="panel-box alert-panel">
+              <h3>Price Alert + Buzzer</h3>
+              <div class="alert-input-row">
+                <label>
+                  <span>Target price</span>
+                  <input id="targetPriceInput" type="number" min="0" step="0.01" placeholder="Enter target price" />
+                </label>
+                <button id="setAlertBtn" class="primary-btn" type="button">Set Price Alert</button>
+              </div>
+              <div class="sound-controls">
+                <button id="enableSoundBtn" class="secondary-btn" type="button">Enable Sound</button>
+                <button id="disableSoundBtn" class="secondary-btn-inverse" type="button">Disable Sound</button>
+              </div>
+              <p id="alertStatus" class="alert-status">No active alert.</p>
+            </div>
+
+            <div class="panel-box watchlist-panel">
+              <h3>Watchlist</h3>
+              <div class="alert-input-row compact">
+                <select id="watchlistStockSelect"></select>
+              </div>
+              <div class="sound-controls">
+                <button id="addWatchlistBtn" class="primary-btn" type="button">Add Selected Stock</button>
+                <button id="removeWatchlistBtn" class="secondary-btn-inverse" type="button">Remove Stock</button>
+              </div>
+              <ul id="watchlistList" class="watchlist-list"></ul>
+            </div>
+
+            <div class="panel-box comparison-panel">
+              <h3>Stock Comparison</h3>
+              <div class="comparison-selects">
+                <select id="compareStockOne"></select>
+                <select id="compareStockTwo"></select>
+                <button id="compareBtn" class="primary-btn" type="button">Compare</button>
+              </div>
+              <div id="comparisonResults" class="comparison-results"></div>
+            </div>
+          </div>
+
+          <div class="chart-panel panel-box">
+            <h3>Interactive Graphs</h3>
+            <div class="chart-grid">
+              <div class="chart-card">
+                <h4>Historical Stock Price</h4>
+                <canvas id="historicalChart"></canvas>
+              </div>
+              <div class="chart-card">
+                <h4>Future Prediction</h4>
+                <canvas id="futureChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-box anomaly-panel">
+            <h3>Market Anomaly Detection</h3>
+            <ul id="anomalyList" class="anomaly-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="how-it-works" class="how-it-works container">
+        <div class="section-heading centered">
+          <p class="section-kicker">How It Works</p>
+          <h2>From Insight to Action</h2>
+        </div>
+        <div class="steps-grid">
+          <div class="step-item">
+            <span>1</span>
+            <h3>Login</h3>
+            <p>Create a demo account and access your investment dashboard.</p>
+          </div>
+          <div class="step-item">
+            <span>2</span>
+            <h3>Select Stock</h3>
+            <p>Pick any listed stock from the dashboard dropdown and review context.</p>
+          </div>
+          <div class="step-item">
+            <span>3</span>
+            <h3>Analyze Stock</h3>
+            <p>Generate price, trend, risk, and sentiment signals using sample market data.</p>
+          </div>
+          <div class="step-item">
+            <span>4</span>
+            <h3>View Prediction &amp; Risk</h3>
+            <p>Explore forecasted movements and understand risk scoring in a simple view.</p>
+          </div>
+          <div class="step-item">
+            <span>5</span>
+            <h3>Receive Alert</h3>
+            <p>Set a target price and trigger smart market alerts when it is reached.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="about container">
+        <div class="about-box">
+          <div class="section-heading">
+            <p class="section-kicker">About</p>
+            <h2>About STOCKSENSE AI</h2>
+          </div>
+          <p>
+            STOCKSENSE AI is an educational, AI-inspired stock analysis concept designed to help users explore market trends,
+            estimate possible future prices, assess risk, and understand market sentiment. It is not a live trading system or
+            financial advisor service and is intended for learning, research, and demonstration only.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div>
+          <h3>STOCKSENSE AI</h3>
+          <p>AI-Powered Stock Market Analysis Platform</p>
+        </div>
+        <p>Educational Project</p>
+      </div>
+    </footer>
+
+    <div id="alertPopup" class="alert-popup hidden" aria-live="assertive">
+      <div class="popup-content">🚨 STOCK ALERT! Target price reached!</div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
